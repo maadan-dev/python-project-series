@@ -8,6 +8,8 @@ An invoice API built with FastAPI, Pydantic and SQLite. It saves invoices with l
 - `models.py`: Pydantic models and validation rules
 - `database.py`: SQLite schema, save and load logic
 - `pdf_generator.py`: PDF generation
+- `Dockerfile`: containerized FastAPI + Uvicorn runtime
+- `tests/test_invoice_api.py`: FastAPI `TestClient` + SQLite constraint `pytest` suite
 
 ## How to run
 
@@ -18,6 +20,20 @@ An invoice API built with FastAPI, Pydantic and SQLite. It saves invoices with l
 5. `fastapi dev main.py`
 
 The API runs at `http://127.0.0.1:8000`, with interactive docs at `/docs`.
+
+### Run with Docker
+
+```bash
+cd 05-invoice-api
+docker build -t invoice-api .
+docker run -p 8000:8000 invoice-api
+```
+
+### Run Tests
+
+```bash
+pytest -v 05-invoice-api/tests
+```
 
 ## Endpoints
 

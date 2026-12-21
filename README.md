@@ -1,5 +1,7 @@
 # Python Project Series
 
+[![Invoice API CI](https://github.com/maadan-dev/python-project-series/actions/workflows/ci.yml/badge.svg)](https://github.com/maadan-dev/python-project-series/actions/workflows/ci.yml)
+
 Five Python projects built progressively during the Learn2Earn AI Engineering Fellowship. Each project introduces concepts from the previous one, moving from foundational programming to backend development and API design.
 
 Each project has its own README covering setup instructions, implementation decisions, what I learned, and the problems I encountered.
@@ -14,11 +16,20 @@ Write-up and project timeline: [maadan.dev/fellowship](https://maadan.dev/fellow
 | 02 | [Study Planner](02-study-planner) | CLI conversational agent using Groq | LLM API integration, conversation history, JSON persistence, environment variables |
 | 03 | [Invoice Generator](03-invoice-generator) | CLI invoice manager with PDF export | OOP, classes, object serialization, JSON storage, ReportLab |
 | 04 | [Sudoku](04-sudoku-game) | Desktop Sudoku game built with Flet | Recursion, backtracking, solution counting, GUI, event handling |
-| 05 | [Invoice API](05-invoice-api) | REST API for invoice management and PDF generation | FastAPI, Pydantic, SQLite, relational data, transactions, API development |
+| 05 | [Invoice API](05-invoice-api) | REST API for invoice management and PDF generation | FastAPI, Pydantic, SQLite, relational data, transactions, Docker, Pytest |
 
 ## Project 05: Invoice API
 
 The fifth project moves the series into backend API development.
+
+```mermaid
+flowchart LR
+    Client["HTTP Client / Swagger UI"] --> API["FastAPI Routes (main.py)"]
+    API --> Val["Pydantic Models (models.py)"]
+    Val --> DB["SQLite Transactions (PRAGMA foreign_keys = ON)"]
+    DB --> PDF["ReportLab Generator (pdf_generator.py)"]
+    PDF --> Client
+```
 
 Built with FastAPI, Pydantic and SQLite, it supports:
 
@@ -27,10 +38,11 @@ Built with FastAPI, Pydantic and SQLite, it supports:
 - Generating and downloading invoice PDFs.
 - Request validation with Pydantic.
 - Persistent storage using SQLite and relational tables.
+- Automated `pytest` `TestClient` suite (in CI) and a production `Dockerfile`.
 
 The API is deployed on Render: [invoice-api.maadan.dev](https://invoice-api.maadan.dev).
 
-See the [Invoice API documentation](05-invoice-api/README.md) for endpoints, setup instructions and implementation details.
+See the [Invoice API documentation](05-invoice-api/README.md) for endpoints, setup instructions, Docker usage, and tests.
 
 ## Running a Project
 
